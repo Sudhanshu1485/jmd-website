@@ -1,0 +1,70 @@
+{
+  "listings": [
+    {
+      "name": "JMD Nature Farms",
+      "place": "Near Shivgarh Resort, Raebareli Road",
+      "type": "farmhouse",
+      "image": "assets/img/nf-pool.jpg",
+      "banner": "assets/img/nf-hammock.jpg",
+      "text": "Premium organic farmland for a weekend home, or a slower, greener life.",
+      "facts": ["6,000 to 25,000 sq ft", "RERA approved", "Low-rise luxury"],
+      "rera": "UPRERAPRJ539851/05/2026",
+      "featured": true
+    },
+    {
+      "name": "JMD Green Phase 1",
+      "place": "Raebareli Road, Lucknow",
+      "type": "farmhouse",
+      "image": "assets/img/green-phase-1.jpg",
+      "banner": "",
+      "text": "Furnished farmhouses with private pools, inside a 125-acre resort and club.",
+      "facts": ["125 acres", "Plots 6,000 to 36,000 sq ft", "Private pool"],
+      "rera": "",
+      "featured": true
+    },
+    {
+      "name": "JMD Green Phase 2",
+      "place": "Sultanpur Road, Lucknow",
+      "type": "farmhouse",
+      "image": "assets/img/green-phase-2.jpg",
+      "banner": "",
+      "text": "Open countryside plots for the farmhouse you picture, ready-built or your own design.",
+      "facts": ["Farmhouse plots", "Ready-built or custom"],
+      "rera": "",
+      "featured": true
+    },
+    {
+      "name": "JMD Home",
+      "place": "Memora Road, Lucknow",
+      "type": "residential",
+      "image": "assets/img/jmd-home.jpg",
+      "banner": "",
+      "text": "A modern family home on Memora Road, open for private viewing.",
+      "facts": ["Independent home", "Memora Road"],
+      "rera": "",
+      "featured": false
+    },
+    {
+      "name": "JMD Residency Phase 1",
+      "place": "Memora Road, Lucknow",
+      "type": "residential",
+      "image": "assets/img/residency-phase-1.jpg",
+      "banner": "",
+      "text": "Planned residential plots in a 20-acre layout, with clear titles.",
+      "facts": ["20 acres", "Residential plots"],
+      "rera": "",
+      "featured": false
+    },
+    {
+      "name": "JMD Residency Phase 2",
+      "place": "Jabrouli, Raebareli Road",
+      "type": "residential",
+      "image": "assets/img/residency-phase-2.jpg",
+      "banner": "",
+      "text": "Residential plots along the growing Raebareli Road corridor.",
+      "facts": ["Residential plots", "Raebareli Road"],
+      "rera": "",
+      "featured": false
+    }
+  ]
+}

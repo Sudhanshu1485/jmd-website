@@ -1,0 +1,10 @@
+{
+  "members": [
+    { "name": "Mr. Brijesh Singh", "role": "Chairman & Managing Director", "photo": "assets/img/team/brijesh.jpg" },
+    { "name": "Mr. Rajesh Singh", "role": "Director", "photo": "assets/img/team/rajesh.jpg" },
+    { "name": "Pratiksha Shahi", "role": "HR Head", "photo": "assets/img/team/pratiksha.jpg" },
+    { "name": "Amod Yadav", "role": "Project Manager", "photo": "assets/img/team/amod.jpg" },
+    { "name": "Jai Singh", "role": "Marketing Head", "photo": "assets/img/team/jai.jpg" },
+    { "name": "Virendra Singh", "role": "Marketing Manager", "photo": "assets/img/team/virendra.jpg" }
+  ]
+}

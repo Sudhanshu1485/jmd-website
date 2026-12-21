@@ -1,0 +1,139 @@
+{
+    "photos":  [
+                   {
+                       "image":  "assets/img/gallery/event-27.jpg",
+                       "thumb":  "assets/img/gallery/event-27-sm.jpg",
+                       "alt":  "A presentation to guests in the celebration hall"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-12.jpg",
+                       "thumb":  "assets/img/gallery/event-12-sm.jpg",
+                       "alt":  "Guests and partners seated at the celebration"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-25.jpg",
+                       "thumb":  "assets/img/gallery/event-25-sm.jpg",
+                       "alt":  "A speech on 12 years of togetherness"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-01.jpg",
+                       "thumb":  "assets/img/gallery/event-01-sm.jpg",
+                       "alt":  "A presentation of JMD farmhouse projects"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-11.jpg",
+                       "thumb":  "assets/img/gallery/event-11-sm.jpg",
+                       "alt":  "Partners in the front row"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-07.jpg",
+                       "thumb":  "assets/img/gallery/event-07-sm.jpg",
+                       "alt":  "A welcome with flowers on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-08.jpg",
+                       "thumb":  "assets/img/gallery/event-08-sm.jpg",
+                       "alt":  "Guests welcomed with a bouquet"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-09.jpg",
+                       "thumb":  "assets/img/gallery/event-09-sm.jpg",
+                       "alt":  "A guest honoured with flowers"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-10.jpg",
+                       "thumb":  "assets/img/gallery/event-10-sm.jpg",
+                       "alt":  "Guests with welcome bouquets"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-02.jpg",
+                       "thumb":  "assets/img/gallery/event-02-sm.jpg",
+                       "alt":  "Leaders greeting guests"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-06.jpg",
+                       "thumb":  "assets/img/gallery/event-06-sm.jpg",
+                       "alt":  "Guests enjoying the event"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-03.jpg",
+                       "thumb":  "assets/img/gallery/event-03-sm.jpg",
+                       "alt":  "Owners and partners at the celebration"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-04.jpg",
+                       "thumb":  "assets/img/gallery/event-04-sm.jpg",
+                       "alt":  "Guests in the audience"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-05.jpg",
+                       "thumb":  "assets/img/gallery/event-05-sm.jpg",
+                       "alt":  "Partners seated together"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-19.jpg",
+                       "thumb":  "assets/img/gallery/event-19-sm.jpg",
+                       "alt":  "Award winners with their certificates"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-26.jpg",
+                       "thumb":  "assets/img/gallery/event-26-sm.jpg",
+                       "alt":  "Award winners with trophies on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-13.jpg",
+                       "thumb":  "assets/img/gallery/event-13-sm.jpg",
+                       "alt":  "A certificate presented on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-14.jpg",
+                       "thumb":  "assets/img/gallery/event-14-sm.jpg",
+                       "alt":  "A partner receives a certificate"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-15.jpg",
+                       "thumb":  "assets/img/gallery/event-15-sm.jpg",
+                       "alt":  "Recognition for a valued partner"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-16.jpg",
+                       "thumb":  "assets/img/gallery/event-16-sm.jpg",
+                       "alt":  "A moment on stage with the team"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-17.jpg",
+                       "thumb":  "assets/img/gallery/event-17-sm.jpg",
+                       "alt":  "A certificate of appreciation"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-18.jpg",
+                       "thumb":  "assets/img/gallery/event-18-sm.jpg",
+                       "alt":  "A partner honoured on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-20.jpg",
+                       "thumb":  "assets/img/gallery/event-20-sm.jpg",
+                       "alt":  "Recognition on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-21.jpg",
+                       "thumb":  "assets/img/gallery/event-21-sm.jpg",
+                       "alt":  "A guest honoured with a garland"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-22.jpg",
+                       "thumb":  "assets/img/gallery/event-22-sm.jpg",
+                       "alt":  "A shawl presented in honour"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-23.jpg",
+                       "thumb":  "assets/img/gallery/event-23-sm.jpg",
+                       "alt":  "A warm handshake on stage"
+                   },
+                   {
+                       "image":  "assets/img/gallery/event-24.jpg",
+                       "thumb":  "assets/img/gallery/event-24-sm.jpg",
+                       "alt":  "A partner honoured with a garland"
+                   }
+               ]
+}
