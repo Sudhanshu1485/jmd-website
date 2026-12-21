@@ -1,0 +1,144 @@
+# Admin panel settings (Sveltia CMS, compatible with Decap CMS).
+# Staff sign in at www.jmdrealtors.com/admin with their GitHub account.
+
+backend:
+  name: github
+  repo: Sudhanshu1485/jmd-website   # GitHub username / repository name
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://www.jmdrealtors.com
+display_url: https://www.jmdrealtors.com
+logo_url: /assets/img/logo.png
+
+# Where uploaded photos and files are saved
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+# Large photos are shrunk and converted to WebP automatically on upload
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+collections:
+  - name: content
+    label: Website content
+    description: Edit projects, photos, reviews, team and contact details.
+    editor:
+      preview: false
+    files:
+      # ---------- Projects & listings ----------
+      - name: listings
+        label: Projects & listings
+        file: content/listings.json
+        format: json
+        fields:
+          - name: listings
+            label: Listings
+            label_singular: Listing
+            widget: list
+            summary: "{{fields.name}} · {{fields.place}}"
+            hint: Drag to reorder. Listings marked "Featured" also appear in the large slider on the home page.
+            fields:
+              - { name: name, label: Project name, widget: string }
+              - { name: place, label: Location, widget: string, hint: "e.g. Raebareli Road, Lucknow" }
+              - name: type
+                label: Type
+                widget: select
+                options:
+                  - { label: Farmhouse, value: farmhouse }
+                  - { label: Home or plot, value: residential }
+              - { name: image, label: Main photo, widget: image, hint: "Landscape photo, ideally 1600px wide or more." }
+              - { name: banner, label: Wide photo for the home slider (optional), widget: image, required: false }
+              - { name: text, label: Short description, widget: text, hint: "One or two short lines." }
+              - name: facts
+                label: Key facts
+                label_singular: Fact
+                widget: list
+                field: { name: fact, label: Fact, widget: string }
+                hint: "Two or three short facts, e.g. 125 acres"
+              - { name: rera, label: RERA number (optional), widget: string, required: false }
+              - { name: featured, label: Featured on the home page, widget: boolean, default: false }
+
+      # ---------- Gallery ----------
+      - name: gallery
+        label: Gallery
+        file: content/gallery.json
+        format: json
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            widget: list
+            summary: "{{fields.alt}}"
+            hint: Drag to reorder. The first photos show first on the Gallery page.
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: thumb, label: Small version (optional), widget: image, required: false, hint: "Leave empty. Only used for the older photos." }
+              - { name: alt, label: Short description, widget: string, hint: "What the photo shows, e.g. Award presentation on stage" }
+
+      # ---------- Reviews ----------
+      - name: reviews
+        label: Client reviews
+        file: content/reviews.json
+        format: json
+        fields:
+          - name: reviews
+            label: Reviews
+            label_singular: Review
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: About them, widget: string, hint: "e.g. Farmhouse owner" }
+              - { name: text, label: Review, widget: text, hint: "One or two short lines." }
+
+      # ---------- Team ----------
+      - name: team
+        label: Team (About page)
+        file: content/team.json
+        format: json
+        fields:
+          - name: members
+            label: Team members
+            label_singular: Team member
+            widget: list
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Photo, widget: image, hint: "Portrait photo, roughly 6:7 (taller than wide)." }
+
+      # ---------- Settings ----------
+      - name: settings
+        label: Contact, social & downloads
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: phone, label: Phone and WhatsApp number, widget: string, hint: "Used for every call and WhatsApp button, e.g. +91 80900 57777" }
+          - { name: email, label: Contact email, widget: string }
+          - { name: brochure, label: Brochure PDF, widget: file, required: false, hint: "Downloaded by the brochure form." }
+          - { name: tourVideo, label: Video tour (YouTube link), widget: string, required: false }
+          - { name: heroVideo, label: Home page background video (optional MP4), widget: file, required: false, hint: "Silent, 15 to 30 seconds, under 10 MB, no text or phone numbers in the picture." }
+          - name: social
+            label: Social media links
+            widget: object
+            hint: Leave a link empty to hide its icon.
+            fields:
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
