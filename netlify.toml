@@ -1,0 +1,22 @@
+# Netlify settings. The site is plain HTML: nothing to build, publish this folder as it is.
+[build]
+  publish = "."
+  command = ""
+
+# Always check for fresh content, so admin-panel changes show up right away
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
