@@ -92,12 +92,13 @@
     <div class="wrap">
       <div class="title reveal">
         <h2>Take the tour</h2>
-        <p>See JMD Green Resort &amp; Club, our 125-acre township on Raebareli Road.</p>
+        <p data-tour-text>See JMD Green Resort &amp; Club, our 125-acre township on Raebareli Road.</p>
       </div>
+      <!-- The video link, cover picture and wording are set in the admin panel (content/settings.json, "tour") -->
       <div class="video reveal" data-youtube="cIo1s_HKS2k" data-title="JMD Green Resort &amp; Club video tour">
-        <img src="assets/img/green-phase-1.jpg" alt="Farmhouse with a pool at JMD Green Resort &amp; Club" loading="lazy">
+        <img src="assets/img/green-phase-1.jpg" alt="Farmhouse with a pool at JMD Green Resort &amp; Club" loading="lazy" data-tour-cover>
         <button class="video__play" aria-label="Play the JMD Green video tour"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-        <span class="video__label">Watch the film · 3 min</span>
+        <span class="video__label" data-tour-label>Watch the film · 3 min</span>
       </div>
     </div>
   </section>
