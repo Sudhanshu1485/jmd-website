@@ -12,7 +12,7 @@ const SITE = {
   phone: "+91 80900 57777",
   email: "support@jmdrealtors.com",
   brochure: "assets/brochure/jmd-nature-farms-brochure.pdf",
-  tourVideo: "https://youtu.be/cIo1s_HKS2k",
+  tour: { video: "https://youtu.be/cIo1s_HKS2k" },
   heroVideo: "",
   website: "www.jmdrealtors.com",
   social: {
@@ -257,9 +257,38 @@ function setupVideos() {
     v.addEventListener("canplay", () => poster.replaceWith(v), { once: true });
     v.load();
   }
-  // Swap the poster for YouTube only when played
+  // Video tour: link, cover picture and wording come from settings ("tour"); anything left empty keeps the page's own
+  const tour = SITE.tour || {};
+  const tourId = youtubeId(tour.video || SITE.tourVideo);
   $$("[data-youtube]").forEach(box => {
-    const id = youtubeId(SITE.tourVideo) || box.dataset.youtube;
+    if (tourId && tourId !== box.dataset.youtube) {
+      box.dataset.youtube = tourId;
+      // A new film without its own cover picture uses YouTube's thumbnail
+      if (!tour.cover) {
+        const img = $("img", box);
+        if (img) {
+          // Try the HD thumbnail; YouTube answers with a tiny grey 120px image when a film has none
+          const fallback = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${tourId}/hqdefault.jpg`; };
+          img.onerror = fallback;
+          img.onload = () => { if (img.naturalWidth <= 120) fallback(); else img.onload = null; };
+          img.loading = "eager";
+          img.src = `https://i.ytimg.com/vi/${tourId}/maxresdefault.jpg`;
+        }
+      }
+    }
+    if (tour.cover) { const img = $("img", box); if (img) img.src = tour.cover; }
+    if (tour.name) {
+      box.dataset.title = tour.name;
+      const img = $("img", box); if (img) img.alt = tour.name;
+      $(".video__play", box)?.setAttribute("aria-label", `Play the ${tour.name}`);
+    }
+  });
+  $$("[data-tour-text]").forEach(el => { if (tour.text) el.textContent = tour.text; });
+  $$("[data-tour-label]").forEach(el => { el.hidden = !tour.label && tour.label !== undefined; if (tour.label) el.textContent = tour.label; });
+
+  // Swap the cover for YouTube only when played
+  $$("[data-youtube]").forEach(box => {
+    const id = box.dataset.youtube;
     box.addEventListener("click", () => {
       if ($("iframe", box)) return;
       box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
