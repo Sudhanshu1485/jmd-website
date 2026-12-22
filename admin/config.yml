@@ -131,8 +131,17 @@ collections:
           - { name: phone, label: Phone and WhatsApp number, widget: string, hint: "Used for every call and WhatsApp button, e.g. +91 80900 57777" }
           - { name: email, label: Contact email, widget: string }
           - { name: brochure, label: Brochure PDF, widget: file, required: false, hint: "Downloaded by the brochure form." }
-          - { name: tourVideo, label: Video tour (YouTube link), widget: string, required: false }
-          - { name: heroVideo, label: Home page background video (optional MP4), widget: file, required: false, hint: "Silent, 15 to 30 seconds, under 10 MB, no text or phone numbers in the picture." }
+          - name: tour
+            label: Video tour (home page, "Take the tour")
+            widget: object
+            hint: To show a different film, paste its YouTube link. Change the cover and wording to match it.
+            fields:
+              - { name: video, label: YouTube link, widget: string, hint: "Any YouTube link to the film, e.g. https://youtu.be/cIo1s_HKS2k" }
+              - { name: cover, label: Cover picture (optional), widget: image, required: false, hint: "Shown until the film is played. Leave empty to use the film's own YouTube thumbnail." }
+              - { name: name, label: Film name, widget: string, required: false, hint: "Read out by screen readers, e.g. JMD Green Resort & Club video tour" }
+              - { name: text, label: Line under "Take the tour", widget: string, required: false, hint: "One short line about the film." }
+              - { name: label, label: Small label on the video, widget: string, required: false, hint: "e.g. Watch the film · 3 min. Leave empty to hide it." }
+          - { name: heroVideo, label: Home page background video (optional MP4), widget: file, required: false, hint: "Plays silently behind the top headline. 15 to 30 seconds, under 10 MB, no text or phone numbers in the picture. Leave empty to show the photo." }
           - name: social
             label: Social media links
             widget: object
