@@ -2,7 +2,13 @@
   "phone": "+91 80900 57777",
   "email": "support@jmdrealtors.com",
   "brochure": "assets/brochure/jmd-nature-farms-brochure.pdf",
-  "tourVideo": "https://youtu.be/cIo1s_HKS2k",
+  "tour": {
+    "video": "https://youtu.be/cIo1s_HKS2k",
+    "cover": "assets/img/green-phase-1.jpg",
+    "name": "JMD Green Resort & Club video tour",
+    "text": "See JMD Green Resort & Club, our 125-acre township on Raebareli Road.",
+    "label": "Watch the film · 3 min"
+  },
   "heroVideo": "",
   "social": {
     "facebook": "https://www.facebook.com/jjmdgroups/",
