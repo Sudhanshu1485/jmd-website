@@ -5,4 +5,7 @@
   <url><loc>https://jmdrealtors.com/about.html</loc><priority>0.7</priority></url>
   <url><loc>https://jmdrealtors.com/careers.html</loc><priority>0.5</priority></url>
   <url><loc>https://jmdrealtors.com/gallery.html</loc><priority>0.5</priority></url>
+  <url><loc>https://jmdrealtors.com/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://jmdrealtors.com/terms.html</loc><priority>0.3</priority></url>
+  <url><loc>https://jmdrealtors.com/data-deletion.html</loc><priority>0.3</priority></url>
 </urlset>
