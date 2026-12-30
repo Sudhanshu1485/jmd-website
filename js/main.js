@@ -50,7 +50,8 @@ const socialLinksHTML = () => Object.entries(SITE.social || {}).filter(([key, ur
 
 /* ---------- Header: solid after scrolling (runs at once) ---------- */
 const header = $(".site-header");
-const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+// Pages without a photo at the top (e.g. the policy pages) mark the header data-solid
+const onScroll = () => header.classList.toggle("is-solid", header.hasAttribute("data-solid") || window.scrollY > 40);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
@@ -342,7 +343,23 @@ function setupCarousels() {
   });
 }
 
-/* ---------- Forms: booking (WhatsApp), brochure (WhatsApp + download), careers (email to HR) ---------- */
+/* ---------- Forms: booking (WhatsApp + email), brochure (download + WhatsApp + email), careers (email to HR) ---------- */
+
+// Emails a lead to the contact email in the admin settings (support@ by default), in the background,
+// so JMD hears about every enquiry even if the visitor never presses Send in WhatsApp.
+// Uses FormSubmit (formsubmit.co): the first lead sends a one-time confirmation email to that inbox.
+function emailLead(form, subject, fields) {
+  if (!SITE.email) return;
+  const trap = form.querySelector('[name="_honey"]');
+  if (trap && trap.value) return; // filled in by a spam bot, not a person
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.email)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _subject: subject, _template: "table", ...fields, Page: location.href.split("#")[0] }),
+    keepalive: true
+  }).catch(() => {});
+}
+
 function setupForms() {
   const projectSelect = $("#project");
   document.addEventListener("click", e => {
@@ -370,6 +387,14 @@ function setupForms() {
         d.get("message") ? `Note: ${d.get("message")}` : ""
       ].filter(Boolean);
       window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+      emailLead(form, `New ${d.get("want")} request from the website`, {
+        Request: d.get("want"),
+        Name: d.get("name"),
+        Phone: d.get("phone"),
+        Property: d.get("project"),
+        "Preferred date": d.get("date") || "Not given",
+        Note: d.get("message") || "None"
+      });
     });
   }
 
@@ -405,6 +430,13 @@ function setupForms() {
       }
       // 2. Then open WhatsApp with the request; the team sends the brochure there if there is no PDF
       window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      // 3. Email the lead to JMD
+      emailLead(brochureForm, "New brochure download from the website", {
+        Request: "JMD Nature Farms brochure",
+        Name: name,
+        Phone: d.get("phone"),
+        "Brochure downloaded": download ? "Yes" : "No PDF on the site; send it on WhatsApp"
+      });
 
       const done = $(".brochure__done", brochureForm);
       done.textContent = download
@@ -495,7 +527,10 @@ function setupLightbox() {
 function applySettings() {
   $$(".socials").forEach(el => el.innerHTML = socialLinksHTML());
   $$("[data-wa]").forEach(a => {
-    a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello, I'd like to know more about JMD Nature Farms.")}`;
+    const text = a.dataset.waText || "Hello, I'd like to know more about JMD Nature Farms.";
+    a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+    const label = $("[data-phone-label]", a);
+    if (label) label.textContent = SITE.phone;
   });
   $$("[data-phone]").forEach(a => {
     a.href = `tel:${SITE.tel}`;
@@ -503,7 +538,11 @@ function applySettings() {
     const label = $("[data-phone-label]", a) || (a.children.length ? null : a);
     if (label) label.textContent = SITE.phone;
   });
-  $$("[data-email]").forEach(a => { a.href = `mailto:${SITE.email}`; a.textContent = SITE.email; });
+  $$("[data-email]").forEach(a => {
+    const query = (a.getAttribute("href") || "").split("?")[1]; // keep a subject line, if the link has one
+    a.href = `mailto:${SITE.email}${query ? `?${query}` : ""}`;
+    a.textContent = SITE.email;
+  });
 }
 
 /* ---------- Reveal on scroll ---------- */
