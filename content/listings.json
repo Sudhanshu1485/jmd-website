@@ -34,17 +34,6 @@
       "featured": true
     },
     {
-      "name": "JMD Home",
-      "place": "Memora Road, Lucknow",
-      "type": "residential",
-      "image": "assets/img/jmd-home.jpg",
-      "banner": "",
-      "text": "A modern family home on Memora Road, open for private viewing.",
-      "facts": ["Independent home", "Memora Road"],
-      "rera": "",
-      "featured": false
-    },
-    {
       "name": "JMD Residency Phase 1",
       "place": "Memora Road, Lucknow",
       "type": "residential",
