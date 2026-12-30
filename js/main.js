@@ -375,7 +375,18 @@ function setupForms() {
 
   const brochureForm = $("#brochure-form");
   if (brochureForm) {
-    brochureForm.addEventListener("submit", async e => {
+    // Check once, when the page loads, that the brochure PDF is on the site,
+    // so the download can start the moment the visitor submits (browsers only allow it then)
+    let hasPdf = null; // null: still checking
+    if (SITE.brochure) {
+      fetch(SITE.brochure, { method: "HEAD", cache: "no-store" })
+        .then(r => { hasPdf = r.ok; })
+        .catch(() => { hasPdf = false; });
+    } else {
+      hasPdf = false;
+    }
+
+    brochureForm.addEventListener("submit", e => {
       e.preventDefault();
       const d = new FormData(brochureForm);
       const name = String(d.get("name")).trim();
@@ -385,18 +396,18 @@ function setupForms() {
         `Phone: ${d.get("phone")}`,
         `(Sent from ${SITE.website})`
       ].join("\n");
-      // Open WhatsApp first, while the click still counts as the visitor's action
-      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 
-      // Download the PDF if it is on the site; otherwise the team sends it on WhatsApp
-      let hasPdf = false;
-      if (SITE.brochure) { try { hasPdf = (await fetch(SITE.brochure, { method: "HEAD", cache: "no-store" })).ok; } catch (_) {} }
-      if (hasPdf) {
+      // 1. Download the PDF straight away (if the check is still running, try anyway)
+      const download = hasPdf !== false && Boolean(SITE.brochure);
+      if (download) {
         const a = Object.assign(document.createElement("a"), { href: SITE.brochure, download: "JMD-Nature-Farms-Brochure.pdf" });
         document.body.appendChild(a); a.click(); a.remove();
       }
+      // 2. Then open WhatsApp with the request; the team sends the brochure there if there is no PDF
+      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+
       const done = $(".brochure__done", brochureForm);
-      done.textContent = hasPdf
+      done.textContent = download
         ? `Thank you, ${name}. Your brochure is downloading.`
         : `Thank you, ${name}. We'll send the brochure to you on WhatsApp.`;
       done.hidden = false;
