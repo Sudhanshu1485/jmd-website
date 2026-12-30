@@ -1,5 +1,5 @@
 # Admin panel settings (Sveltia CMS, compatible with Decap CMS).
-# Staff sign in at www.jmdrealtors.com/admin with their GitHub account.
+# Staff sign in at jmdrealtors.com/admin with "Sign In Using Access Token" (see JMD-GO-LIVE-GUIDE.md).
 
 backend:
   name: github
@@ -12,8 +12,8 @@ backend:
     uploadMedia: "Upload “{{path}}”"
     deleteMedia: "Delete “{{path}}”"
 
-site_url: https://www.jmdrealtors.com
-display_url: https://www.jmdrealtors.com
+site_url: https://jmdrealtors.com
+display_url: https://jmdrealtors.com
 logo_url: /assets/img/logo.png
 
 # Where uploaded photos and files are saved
