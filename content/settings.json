@@ -1,7 +1,7 @@
 {
   "phone": "+91 80900 57777",
   "email": "support@jmdrealtors.com",
-  "brochure": "assets/brochure/jmd-nature-farms-brochure.pdf",
+  "brochure": "/assets/img/uploads/jmd-farmhouses-brochure.pdf",
   "tour": {
     "video": "https://youtu.be/cIo1s_HKS2k",
     "cover": "assets/img/green-phase-1.jpg",
